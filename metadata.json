@@ -1,0 +1,6 @@
+{
+  "name": "HandWrite AI Pro",
+  "description": "Convert pasted text, uploaded images, and PDFs into realistic handwritten documents with AI OCR and customizable style parameters.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

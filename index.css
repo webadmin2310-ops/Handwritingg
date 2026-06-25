@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amatic+SC&family=Architects+Daughter&family=Bad+Script&family=Caveat&family=Courgette&family=Covered+By+Your+Grace&family=Delius&family=Gloria+Hallelujah&family=Gochi+Hand&family=Great+Vibes&family=Homemade+Apple&family=Indie+Flower&family=Just+Another+Hand&family=Kalam:wght@400;700&family=Loved+by+the+King&family=Marck+Script&family=Nanum+Pen+Script&family=Nothing+You+Could+Do&family=Over+the+Rainbow&family=Pacifico&family=Pangolin&family=Patrick+Hand&family=Permanent+Marker&family=Reenie+Beanie&family=Sacramento&family=Satisfy&family=Shadows+Into+Light&family=Yellowtail&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom handwriting and workspace utility layers */
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  
+  .glass-dark {
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+}
+
+/* Aurora background anims */
+@keyframes aurora {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-aurora {
+  animation: aurora 15s infinite alternate ease-in-out;
+}
+
+/* Custom Paper background patterns */
+.paper-plain {
+  background-color: #ffffff;
+}
+
+.paper-ruled {
+  background-color: #fbfbf6;
+  background-image: linear-gradient(#e1e4dc 1px, transparent 1px);
+  background-size: 100% 28px;
+  line-height: 28px;
+}
+
+.paper-notebook {
+  background-color: #fcfbf9;
+  background-image: 
+    linear-gradient(#e8e6e1 1px, transparent 1px),
+    linear-gradient(90deg, transparent 79px, #ff9e9e 1px, #ff9e9e 2px, transparent 81px);
+  background-size: 100% 28px, 100% 100%;
+  line-height: 28px;
+}
+
+.paper-graph {
+  background-color: #fafbfc;
+  background-image: 
+    linear-gradient(#e3e8f0 1px, transparent 1px),
+    linear-gradient(90deg, #e3e8f0 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.paper-exam_sheet {
+  background-color: #fdfdfc;
+  background-image: 
+    linear-gradient(#e5e7eb 1px, transparent 1px),
+    linear-gradient(90deg, transparent 40px, #3b82f6 1px, transparent 41px),
+    linear-gradient(90deg, transparent 44px, #3b82f6 1px, transparent 45px);
+  background-size: 100% 26px, 100% 100%, 100% 100%;
+  line-height: 26px;
+}
+
+/* Micro Randomness for natural handwriting look */
+.handwriting-random-low span {
+  display: inline-block;
+  transform: rotate(var(--rot, 0deg)) translateY(var(--dy, 0px));
+  letter-spacing: var(--ls, normal);
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,0,0,0.3);
+}
+
+/* ==========================================================================
+   Sophisticated Dark Theme Overrides
+   ========================================================================== */
+
+.dark {
+  color-scheme: dark;
+}
+
+/* Full screen gradient background matching the design exactly */
+.dark #main-applet-container {
+  background: radial-gradient(circle at 0% 0%, #0f172a 0%, #020617 50%), 
+              radial-gradient(circle at 100% 100%, #1e1b4b 0%, transparent 40%), 
+              radial-gradient(circle at 80% 20%, #4c1d95 0%, transparent 30%) !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Glassmorphic Navbar Override */
+.dark #global-navbar > div {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* General Glass Cards and Panels in Sophisticated Dark */
+.dark .dark\:bg-slate-900,
+.dark .dark\:bg-slate-900\/70,
+.dark [class*="dark:bg-slate-900"] {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Slated input borders */
+.dark .dark\:border-slate-800,
+.dark .dark\:border-slate-800\/40,
+.dark [class*="dark:border-slate-800"] {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Dropdowns, Textareas and Inputs in Sophisticated Dark */
+.dark select,
+.dark textarea,
+.dark input[type="text"],
+.dark input[type="email"],
+.dark input[type="password"] {
+  background-color: rgba(0, 0, 0, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #f1f5f9 !important;
+  backdrop-filter: blur(8px);
+}
+
+.dark select:focus,
+.dark textarea:focus,
+.dark input[type="text"]:focus,
+.dark input[type="email"]:focus,
+.dark input[type="password"]:focus {
+  border-color: rgba(139, 92, 246, 0.6) !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15) !important;
+}
+
+/* Style selected options in dropdowns */
+.dark select option {
+  background-color: #0b0f19 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Tables and logs styling */
+.dark table thead th {
+  color: #94a3b8 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark table tbody tr {
+  border-bottom-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+.dark table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.01) !important;
+}
+
+/* Premium footer */
+.dark footer#global-footer {
+  background-color: rgba(2, 6, 17, 0.6) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+/* Form block in footer */
+.dark #footer-feedback-form {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Scrollbars for dark mode */
+.dark ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
